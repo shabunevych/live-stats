@@ -17,7 +17,7 @@ from datetime import datetime, timezone
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DATA_PATH = os.path.join(ROOT, "docs", "data.json")
-HISTORY_LIMIT = 12
+HISTORY_LIMIT = 72
 
 
 def http_json(url, method="GET", headers=None, body=None):
@@ -72,6 +72,9 @@ def notion_rows(token, db_id):
             if not (p.get("Показувати") or {}).get("checkbox"):
                 continue
             rows.append({
+                "id": page["id"],
+                "type": prop_text(p.get("Тип")) or "Акаунт",
+                "auto_yt": bool((p.get("Авто YouTube") or {}).get("checkbox")),
                 "name": prop_text(p.get("Акаунт")),
                 "client": prop_text(p.get("Клієнт")),
                 "platform": prop_text(p.get("Платформа")) or "TikTok",
@@ -104,14 +107,16 @@ def youtube_views(link, key):
     return int(items[0]["statistics"]["viewCount"])
 
 
-def rate_from_history(history):
-    """Перегляди за секунду з найстарішого й найновішого знімку."""
-    if len(history) < 2:
-        return 0.0
-    (t0, v0), (t1, v1) = history[0], history[-1]
-    if t1 <= t0 or v1 <= v0:
-        return 0.0
-    return round((v1 - v0) / (t1 - t0), 5)
+def rate_from_history(history, d30=None):
+    """Перегляди за секунду: з історії знімків (якщо між ними хоча б 6 годин),
+    інакше — середній темп за 30 днів (перегляди свіжих відео / 30 діб)."""
+    if len(history) >= 2:
+        (t0, v0), (t1, v1) = history[0], history[-1]
+        if t1 - t0 >= 6 * 3600 and v1 > v0:
+            return round((v1 - v0) / (t1 - t0), 5)
+    if d30:
+        return round(d30 / (30 * 86400), 5)
+    return 0.0
 
 
 def main():
@@ -125,12 +130,17 @@ def main():
     if os.path.exists(DATA_PATH):
         with open(DATA_PATH, encoding="utf-8") as f:
             for a in json.load(f).get("accounts", []):
-                old[a["name"]] = a
+                old[a.get("id") or a["name"]] = a
 
-    accounts = []
+    accounts, clips = [], []
     for r in notion_rows(token, db_id):
+        if r["type"] == "Кліп":
+            if r["total"] is not None:
+                clips.append({"name": r["name"], "client": r["client"], "platform": r["platform"],
+                              "link": r["link"], "views": int(r["total"])})
+            continue
         total, updated = r["total"], r["updated"]
-        if r["platform"] == "YouTube" and yt_key and r["link"]:
+        if r["platform"] == "YouTube" and r["auto_yt"] and yt_key and r["link"]:
             try:
                 v = youtube_views(r["link"], yt_key)
                 if v is not None:
@@ -139,12 +149,14 @@ def main():
                 print(f"YouTube {r['name']}: {e}")
         if total is None:
             continue
-        prev = old.get(r["name"], {})
+        prev = old.get(r["id"], {})
         history = list(prev.get("history", []))
         if not history or history[-1][1] != total:
             history.append([updated or now_ts(), int(total)])
         history = history[-HISTORY_LIMIT:]
         accounts.append({
+            "id": r["id"],
+            "link": r["link"],
             "name": r["name"],
             "client": r["client"],
             "platform": r["platform"],
@@ -152,13 +164,18 @@ def main():
             "total": int(total),
             "d30": int(r["d30"]) if r["d30"] is not None else None,
             "updated_at": history[-1][0],
-            "rate": rate_from_history(history),
+            "rate": rate_from_history(history, r["d30"]),
             "history": history,
         })
 
     accounts.sort(key=lambda a: a["total"], reverse=True)
-    new_state = {"accounts": accounts}
-    if len(old) == len(accounts) and all(old.get(a["name"]) == a for a in accounts):
+    clips.sort(key=lambda c: c["views"], reverse=True)
+    new_state = {"accounts": accounts, "clips": clips}
+    prev_clips = []
+    if os.path.exists(DATA_PATH):
+        with open(DATA_PATH, encoding="utf-8") as f:
+            prev_clips = json.load(f).get("clips", [])
+    if len(old) == len(accounts) and all(old.get(a["id"]) == a for a in accounts) and prev_clips == clips:
         print("Без змін")
         return
     new_state["generated_at"] = now_ts()
