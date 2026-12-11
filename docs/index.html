@@ -54,6 +54,15 @@
   .case-name { font-family:'Space Grotesk', Inter, sans-serif; font-weight:700; font-size:17px; }
   .case-total { font-family:'Space Grotesk', Inter, sans-serif; font-weight:700; font-size:20px; font-variant-numeric:tabular-nums; }
   .case-sub { font-size:12px; color:var(--muted); margin-top:-6px; }
+  .rail { display:flex; gap:10px; overflow-x:auto; scroll-snap-type:x mandatory; padding:2px 0 6px; scrollbar-width:none; -webkit-overflow-scrolling:touch; }
+  .rail::-webkit-scrollbar { display:none; }
+  .tile { flex:none; width:138px; scroll-snap-align:start; text-decoration:none; color:var(--text); display:flex; flex-direction:column; gap:6px; cursor:pointer; }
+  .thumb { position:relative; width:138px; height:245px; border-radius:14px; overflow:hidden; background:var(--card) center/cover no-repeat; }
+  .thumb::after { content:''; position:absolute; inset:0; background:linear-gradient(180deg, rgba(0,0,0,0) 55%, rgba(0,0,0,.75)); }
+  .thumb .tag { position:absolute; top:8px; left:8px; z-index:1; }
+  .thumb .views { position:absolute; left:8px; bottom:8px; z-index:1; font-weight:700; font-size:15px; font-variant-numeric:tabular-nums; display:flex; align-items:center; gap:4px; }
+  .tile .cap { font-size:12px; line-height:1.3; color:var(--text); display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden; }
+  .tile .who { font-size:11px; color:var(--muted); margin-top:-3px; }
   .sub-acc { display:flex; flex-direction:column; gap:6px; background:var(--deep); border-radius:12px; padding:10px 12px; }
 </style>
 </head>
@@ -74,12 +83,17 @@
     </div>
   </section>
 
+  <section class="list" id="topWrap" hidden>
+    <h2>Найпопулярніші кліпи</h2>
+    <div class="rail" id="rail"></div>
+  </section>
+
   <section class="list">
     <h2>Кейси</h2>
     <div class="list" id="list"></div>
   </section>
 
-  <a class="cta" href="https://t.me/valerij_shabunevych">Замовити кліпи</a>
+  <a class="cta" id="cta" href="https://t.me/valerij_shabunevych">Замовити кліпи</a>
   <p class="note">TikTok оновлюється щодня, YouTube — кожні 30 хвилин.<br>Між оновленнями лічильник додає перегляди за реальним середнім темпом кожного акаунта.</p>
 </main>
 
@@ -104,6 +118,34 @@
   }
 
   let groups = [];
+  let thumbs = {};
+
+  function thumbFor(c) {
+    const yt = (c.link || '').match(/(?:shorts\/|v=|youtu\.be\/)([\w-]{11})/);
+    if (yt) return 'https://i.ytimg.com/vi/' + yt[1] + '/hqdefault.jpg';
+    const tt = (c.link || '').match(/video\/(\d+)/);
+    return tt ? thumbs[tt[1]] : null;
+  }
+
+  function buildRail() {
+    const clips = (data.clips || []).slice(0, 12);
+    const rail = document.getElementById('rail');
+    rail.innerHTML = '';
+    document.getElementById('topWrap').hidden = !clips.length;
+    clips.forEach((c) => {
+      const t = document.createElement('a');
+      t.className = 'tile';
+      if (c.link) { t.href = c.link; t.addEventListener('click', (e) => { e.preventDefault(); openLink(c.link); }); }
+      const th = document.createElement('div'); th.className = 'thumb';
+      const src = thumbFor(c); if (src) th.style.backgroundImage = 'url("' + src + '")';
+      th.appendChild(tag(c.platform));
+      const v = document.createElement('div'); v.className = 'views'; v.textContent = '▶ ' + fmt(c.views); th.appendChild(v);
+      const cap = document.createElement('div'); cap.className = 'cap'; cap.textContent = c.name;
+      const who = document.createElement('div'); who.className = 'who'; who.textContent = c.client || '';
+      t.appendChild(th); t.appendChild(cap); t.appendChild(who);
+      rail.appendChild(t);
+    });
+  }
 
   function openLink(url) {
     try { if (tg && tg.openLink && tg.platform && tg.platform !== 'unknown') { tg.openLink(url); return; } } catch (e) {}
@@ -156,22 +198,6 @@
         if (a.link) { r.dataset.link = a.link; r.addEventListener('click', () => openLink(a.link)); }
         el.appendChild(r);
       });
-      const cl = clips.filter((c) => c.client === g.name).slice(0, 3);
-      if (cl.length) {
-        const h = document.createElement('div'); h.className = 'clips-h'; h.textContent = 'Топ кліпи'; el.appendChild(h);
-        const box = document.createElement('div'); box.className = 'clips';
-        cl.forEach((c) => {
-          const a = document.createElement(c.link ? 'a' : 'div');
-          a.className = 'clip';
-          if (c.link) { a.href = c.link; a.target = '_blank'; a.rel = 'noopener';
-            a.addEventListener('click', (e) => { e.preventDefault(); openLink(c.link); }); }
-          a.appendChild(tag(c.platform));
-          const n = document.createElement('span'); n.className = 'cname'; n.textContent = c.name; a.appendChild(n);
-          const v = document.createElement('span'); v.className = 'cnum'; v.textContent = fmt(c.views); a.appendChild(v);
-          box.appendChild(a);
-        });
-        el.appendChild(box);
-      }
       list.appendChild(el);
     });
     document.getElementById('caseCount').textContent = groups.length;
@@ -199,12 +225,20 @@
       const res = await fetch('data.json?t=' + Date.now());
       data = await res.json();
       buildList();
+      buildRail();
       tick();
     } catch (e) {
       document.getElementById('meta').innerHTML = '<span class="err">Не вдалося завантажити дані. Спробуй пізніше.</span>';
     }
   }
 
+  document.getElementById('cta').addEventListener('click', (e) => {
+    const url = 'https://t.me/valerij_shabunevych';
+    e.preventDefault();
+    try { if (tg && tg.openTelegramLink && tg.platform && tg.platform !== 'unknown') { tg.openTelegramLink(url); return; } } catch (err) {}
+    window.open(url, '_blank', 'noopener');
+  });
+  fetch('thumbs.json').then((r) => r.json()).then((j) => { thumbs = j || {}; if (data) buildRail(); }).catch(() => {});
   load();
   setInterval(tick, 250);
   setInterval(load, 5 * 60 * 1000);
