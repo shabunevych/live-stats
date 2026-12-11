@@ -1,201 +1,329 @@
 {
  "accounts": [
   {
+   "id": "4270124e-0306-815e-bd8b-ea9e46ea27a3",
+   "link": "https://www.tiktok.com/@bohachenkofan67",
    "name": "bohachenkofan67",
    "client": "Богдан Богаченко",
    "platform": "TikTok",
    "phone": "12black",
-   "total": 20041155,
-   "d30": 10531299,
-   "updated_at": 1796990400,
-   "rate": 0.0,
+   "total": 20055604,
+   "d30": 11003146,
+   "updated_at": 1797021000,
+   "rate": 4.24504,
    "history": [
     [
-     1796990400,
-     20041155
+     1797021000,
+     20055604
     ]
    ]
   },
   {
+   "id": "4270124e-0306-81d9-a968-f858e98e5d88",
+   "link": "https://www.tiktok.com/@pryvit.postryzhysya",
    "name": "pryvit.postryzhysya",
    "client": "Богдан Богаченко",
    "platform": "TikTok",
    "phone": "12purple",
    "total": 4009145,
-   "d30": 1061000,
-   "updated_at": 1796990400,
-   "rate": 0.0,
+   "d30": 1061006,
+   "updated_at": 1797021000,
+   "rate": 0.40934,
    "history": [
     [
-     1796990400,
-     2738654
-    ],
-    [
-     1796990400,
+     1797021000,
      4009145
     ]
    ]
   },
   {
-   "name": "TikTok (2 акаунти)",
+   "id": "4330124e-0306-8174-af66-cff843564592",
+   "link": "https://www.tiktok.com/@bohachenkofan67",
+   "name": "bohachenkofan67",
    "client": "Фелікс Редька",
    "platform": "TikTok",
-   "phone": "—",
-   "total": 4000000,
-   "d30": null,
-   "updated_at": 1794225600,
+   "phone": "12black",
+   "total": 3508176,
+   "d30": 0,
+   "updated_at": 1797021000,
    "rate": 0.0,
    "history": [
     [
-     1794225600,
-     4000000
+     1797021000,
+     3508176
     ]
    ]
   },
   {
-   "name": "YouTube (2 канали)",
+   "id": "4330124e-0306-816b-99d7-f85f313c384d",
+   "link": "https://www.tiktok.com/@pryvit.postryzhysya",
+   "name": "pryvit.postryzhysya",
+   "client": "Фелікс Редька",
+   "platform": "TikTok",
+   "phone": "12purple",
+   "total": 1454304,
+   "d30": 0,
+   "updated_at": 1797021000,
+   "rate": 0.0,
+   "history": [
+    [
+     1797021000,
+     1454304
+    ]
+   ]
+  },
+  {
+   "id": "4330124e-0306-81f4-8610-e18a65315fd4",
+   "link": "https://www.youtube.com/@felixredka",
+   "name": "Фелікс Редька (шортси)",
    "client": "Фелікс Редька",
    "platform": "YouTube",
    "phone": "—",
-   "total": 1165000,
+   "total": 1100000,
    "d30": null,
    "updated_at": 1794225600,
    "rate": 0.0,
    "history": [
     [
      1794225600,
-     1165000
+     1100000
     ]
    ]
   },
   {
+   "id": "4270124e-0306-813b-9297-fc9aca531ed0",
+   "link": "https://www.tiktok.com/@clarence.holt",
    "name": "clarence.holt",
    "client": "Фелікс Редька",
    "platform": "TikTok",
    "phone": "12black",
    "total": 644224,
-   "d30": null,
-   "updated_at": 1796990400,
+   "d30": 0,
+   "updated_at": 1797021000,
    "rate": 0.0,
    "history": [
     [
-     1796990400,
+     1797021000,
      644224
     ]
    ]
   },
   {
-   "name": "Привіт, пострижися",
+   "id": "4270124e-0306-8108-8dca-d5716717a8f4",
+   "link": "https://www.youtube.com/@pryvit.postryzhysya",
+   "name": "привіт пострижися",
    "client": "Богдан Богаченко",
    "platform": "YouTube",
    "phone": "—",
    "total": 455734,
    "d30": null,
-   "updated_at": 1797019539,
+   "updated_at": 1797021376,
    "rate": 0.0,
    "history": [
     [
-     1797019539,
+     1797021376,
      455734
     ]
    ]
   },
   {
+   "id": "4270124e-0306-81a2-bda7-dc8c4d36a3f0",
+   "link": "https://www.tiktok.com/@37questions37",
    "name": "37questions37",
    "client": "Іван Казаркін",
    "platform": "TikTok",
    "phone": "12purple",
    "total": 351012,
    "d30": 351012,
-   "updated_at": 1796990400,
-   "rate": 0.0,
+   "updated_at": 1797021000,
+   "rate": 0.13542,
    "history": [
     [
-     1796990400,
+     1797021000,
      351012
     ]
    ]
   },
   {
+   "id": "4330124e-0306-8119-a037-dd86fe416dd7",
+   "link": "https://www.tiktok.com/@grundik_standup",
    "name": "grundik_standup",
    "client": "Олег Грюндік",
    "platform": "TikTok",
    "phone": "12 Red",
-   "total": 181793,
-   "d30": 181793,
-   "updated_at": 1796990400,
-   "rate": 0.0,
+   "total": 182640,
+   "d30": 182640,
+   "updated_at": 1797021000,
+   "rate": 0.07046,
    "history": [
     [
-     1796990400,
-     181793
+     1797021000,
+     182640
     ]
    ]
   },
   {
+   "id": "4270124e-0306-8131-9c66-def11ff44052",
+   "link": "https://www.tiktok.com/@podcast.ukraine1",
    "name": "podcast.ukraine1",
    "client": "Іван Казаркін",
    "platform": "TikTok",
    "phone": "12black",
-   "total": 162018,
-   "d30": 162018,
-   "updated_at": 1796990400,
-   "rate": 0.0,
+   "total": 162123,
+   "d30": 162123,
+   "updated_at": 1797021000,
+   "rate": 0.06255,
    "history": [
     [
-     1796990400,
-     162018
+     1797021000,
+     162123
     ]
    ]
   },
   {
+   "id": "4270124e-0306-8164-8116-f05cbfa5ee98",
+   "link": "https://www.tiktok.com/@37pytan_fan",
    "name": "37pytan_fan",
    "client": "Іван Казаркін",
    "platform": "TikTok",
    "phone": "12black",
    "total": 66093,
    "d30": 66093,
-   "updated_at": 1796990400,
-   "rate": 0.0,
+   "updated_at": 1797021000,
+   "rate": 0.0255,
    "history": [
     [
-     1796990400,
+     1797021000,
      66093
     ]
    ]
   },
   {
+   "id": "4330124e-0306-81fe-9cd7-e78bde3d0679",
+   "link": "",
+   "name": "Подкасти й інтерв'ю (YouTube)",
+   "client": "Фелікс Редька",
+   "platform": "YouTube",
+   "phone": "—",
+   "total": 65000,
+   "d30": null,
+   "updated_at": 1794225600,
+   "rate": 0.0,
+   "history": [
+    [
+     1794225600,
+     65000
+    ]
+   ]
+  },
+  {
+   "id": "4330124e-0306-8185-98b9-e7468623de5d",
+   "link": "https://www.tiktok.com/@kazarkin.37pytan",
    "name": "kazarkin.37pytan",
    "client": "Іван Казаркін",
    "platform": "TikTok",
    "phone": "12blue",
    "total": 12796,
    "d30": 12796,
-   "updated_at": 1796990400,
-   "rate": 0.0,
+   "updated_at": 1797021000,
+   "rate": 0.00494,
    "history": [
     [
-     1796990400,
+     1797021000,
      12796
     ]
    ]
   },
   {
-   "name": "clarence.holt (Грюндік)",
+   "id": "4330124e-0306-8175-a4d4-cebd788def0a",
+   "link": "https://www.tiktok.com/@clarence.holt",
+   "name": "clarence.holt",
    "client": "Олег Грюндік",
    "platform": "TikTok",
    "phone": "12black",
    "total": 1251,
    "d30": 1251,
-   "updated_at": 1796990400,
-   "rate": 0.0,
+   "updated_at": 1797021000,
+   "rate": 0.00048,
    "history": [
     [
-     1796990400,
+     1797021000,
      1251
     ]
    ]
   }
  ],
- "generated_at": 1797020222
+ "clips": [
+  {
+   "name": "Мене тут не було, я нічого не знаю 🙈",
+   "client": "Богдан Богаченко",
+   "platform": "TikTok",
+   "link": "https://www.tiktok.com/@bohachenkofan67/video/7712446901949353223",
+   "views": 870800
+  },
+  {
+   "name": "Дуже точно підмічено 🎯",
+   "client": "Богдан Богаченко",
+   "platform": "TikTok",
+   "link": "https://www.tiktok.com/@bohachenkofan67/video/7704968459804839176",
+   "views": 868400
+  },
+  {
+   "name": "Та там і вгадати не складно чесно кажучи 😂",
+   "client": "Фелікс Редька",
+   "platform": "TikTok",
+   "link": "https://www.tiktok.com/@bohachenkofan67/video/7681356976307064085",
+   "views": 523500
+  },
+  {
+   "name": "Атмосферка там те що треба)) 😂",
+   "client": "Фелікс Редька",
+   "platform": "TikTok",
+   "link": "https://www.tiktok.com/@bohachenkofan67/video/7679052069797399829",
+   "views": 444800
+  },
+  {
+   "name": "Ось це гарячий тейк 🔥",
+   "client": "Богдан Богаченко",
+   "platform": "TikTok",
+   "link": "https://www.tiktok.com/@pryvit.postryzhysya/video/7705325765415521542",
+   "views": 370300
+  },
+  {
+   "name": "Згодні з цим списком? 🤔",
+   "client": "Фелікс Редька",
+   "platform": "TikTok",
+   "link": "https://www.tiktok.com/@pryvit.postryzhysya/video/7687948605235219732",
+   "views": 358800
+  },
+  {
+   "name": "Це зачепило 🔥",
+   "client": "Іван Казаркін",
+   "platform": "TikTok",
+   "link": "https://www.tiktok.com/@37questions37/video/7710721604912844052",
+   "views": 321600
+  },
+  {
+   "name": "Коли комік чесніший за всіх 🎯",
+   "client": "Олег Грюндік",
+   "platform": "TikTok",
+   "link": "https://www.tiktok.com/@grundik_standup/video/7717367573175749908",
+   "views": 109900
+  },
+  {
+   "name": "Іноді найкращі рішення приходять випадково 🍀",
+   "client": "Іван Казаркін",
+   "platform": "TikTok",
+   "link": "https://www.tiktok.com/@podcast.ukraine1/video/7711443740312866066",
+   "views": 74200
+  },
+  {
+   "name": "Мама, інопланетяни і трохи містики 👽",
+   "client": "Олег Грюндік",
+   "platform": "TikTok",
+   "link": "https://www.tiktok.com/@grundik_standup/video/7717707849098431765",
+   "views": 28400
+  }
+ ],
+ "generated_at": 1797021376
 }
