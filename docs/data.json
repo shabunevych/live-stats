@@ -115,14 +115,14 @@
    "client": "Богдан Богаченко",
    "platform": "YouTube",
    "phone": "—",
-   "total": 455734,
+   "total": 390734,
    "d30": null,
-   "updated_at": 1797021376,
+   "updated_at": 1797022953,
    "rate": 0.0,
    "history": [
     [
-     1797021376,
-     455734
+     1797022953,
+     390734
     ]
    ]
   },
@@ -200,8 +200,8 @@
   },
   {
    "id": "4330124e-0306-81fe-9cd7-e78bde3d0679",
-   "link": "",
-   "name": "Подкасти й інтерв'ю (YouTube)",
+   "link": "https://www.youtube.com/@pryvit.postryzhysya",
+   "name": "привіт пострижися",
    "client": "Фелікс Редька",
    "platform": "YouTube",
    "phone": "—",
@@ -325,5 +325,5 @@
    "views": 28400
   }
  ],
- "generated_at": 1797021376
+ "generated_at": 1797022953
 }
