@@ -31,8 +31,9 @@
   .acc { background:var(--card); border-radius:14px; padding:12px 14px; display:flex; flex-direction:column; gap:8px; }
   .row { display:flex; align-items:center; justify-content:space-between; gap:10px; }
   .left { display:flex; align-items:center; gap:10px; min-width:0; }
-  .tag { flex:none; font-size:10px; font-weight:700; letter-spacing:.02em; padding:3px 7px; border-radius:6px; color:#fff; background:#000; box-shadow:-1.5px -1px 0 #25F4EE, 1.5px 1px 0 #FE2C55; }
-  .tag.yt { background:#FF0033; box-shadow:none; }
+  .tag { flex:none; width:18px; height:18px; background:#fff; -webkit-mask:url(https://cdn.jsdelivr.net/npm/simple-icons@13/icons/tiktok.svg) center/contain no-repeat; mask:url(https://cdn.jsdelivr.net/npm/simple-icons@13/icons/tiktok.svg) center/contain no-repeat; }
+  .tag.yt { width:20px; background:#FF0000; -webkit-mask-image:url(https://cdn.jsdelivr.net/npm/simple-icons@13/icons/youtube.svg); mask-image:url(https://cdn.jsdelivr.net/npm/simple-icons@13/icons/youtube.svg); }
+  .sub-acc[data-link] { cursor:pointer; }
   a.name { color:var(--text); text-decoration:none; border-bottom:1px dashed rgba(242,244,247,.35); }
   a.name:active { opacity:.7; }
   .clips { display:flex; flex-direction:column; gap:6px; margin-top:4px; }
@@ -105,7 +106,8 @@
   let groups = [];
 
   function openLink(url) {
-    if (tg && tg.openLink) tg.openLink(url); else window.open(url, '_blank');
+    try { if (tg && tg.openLink && tg.platform && tg.platform !== 'unknown') { tg.openLink(url); return; } } catch (e) {}
+    window.open(url, '_blank', 'noopener');
   }
 
   function linkEl(text, url, cls) {
@@ -113,14 +115,15 @@
     el.className = cls;
     el.textContent = text;
     if (url) { el.href = url; el.target = '_blank'; el.rel = 'noopener';
-      el.addEventListener('click', (e) => { if (tg && tg.openLink) { e.preventDefault(); openLink(url); } }); }
+      el.addEventListener('click', (e) => { e.preventDefault(); e.stopPropagation(); openLink(url); }); }
     return el;
   }
 
   function tag(platform) {
     const t = document.createElement('span');
     t.className = 'tag' + (platform === 'YouTube' ? ' yt' : '');
-    t.textContent = platform === 'YouTube' ? 'YouTube' : 'TikTok';
+    t.setAttribute('role', 'img');
+    t.setAttribute('aria-label', platform === 'YouTube' ? 'YouTube' : 'TikTok');
     return t;
   }
 
@@ -150,6 +153,7 @@
         const left = r.querySelector('.left');
         left.appendChild(tag(a.platform));
         left.appendChild(linkEl(a.name, a.link, 'name'));
+        if (a.link) { r.dataset.link = a.link; r.addEventListener('click', () => openLink(a.link)); }
         el.appendChild(r);
       });
       const cl = clips.filter((c) => c.client === g.name).slice(0, 3);
@@ -160,7 +164,7 @@
           const a = document.createElement(c.link ? 'a' : 'div');
           a.className = 'clip';
           if (c.link) { a.href = c.link; a.target = '_blank'; a.rel = 'noopener';
-            a.addEventListener('click', (e) => { if (tg && tg.openLink) { e.preventDefault(); openLink(c.link); } }); }
+            a.addEventListener('click', (e) => { e.preventDefault(); openLink(c.link); }); }
           a.appendChild(tag(c.platform));
           const n = document.createElement('span'); n.className = 'cname'; n.textContent = c.name; a.appendChild(n);
           const v = document.createElement('span'); v.className = 'cnum'; v.textContent = fmt(c.views); a.appendChild(v);
