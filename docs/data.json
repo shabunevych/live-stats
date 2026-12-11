@@ -39,7 +39,7 @@
   {
    "id": "4330124e-0306-8174-af66-cff843564592",
    "link": "https://www.tiktok.com/@bohachenkofan67",
-   "name": "bohachenkofan67",
+   "name": "Фелікс Редька фан",
    "client": "Фелікс Редька",
    "platform": "TikTok",
    "phone": "12black",
@@ -57,7 +57,7 @@
   {
    "id": "4330124e-0306-816b-99d7-f85f313c384d",
    "link": "https://www.tiktok.com/@pryvit.postryzhysya",
-   "name": "pryvit.postryzhysya",
+   "name": "Фелікс подкаст",
    "client": "Фелікс Редька",
    "platform": "TikTok",
    "phone": "12purple",
@@ -115,14 +115,14 @@
    "client": "Богдан Богаченко",
    "platform": "YouTube",
    "phone": "—",
-   "total": 390734,
+   "total": 361538,
    "d30": null,
-   "updated_at": 1797022953,
+   "updated_at": 1797023299,
    "rate": 0.0,
    "history": [
     [
-     1797022953,
-     390734
+     1797023299,
+     361538
     ]
    ]
   },
@@ -181,6 +181,28 @@
    ]
   },
   {
+   "id": "4330124e-0306-81fe-9cd7-e78bde3d0679",
+   "link": "https://www.youtube.com/@pryvit.postryzhysya",
+   "name": "Фелікс подкаст",
+   "client": "Фелікс Редька",
+   "platform": "YouTube",
+   "phone": "—",
+   "total": 94196,
+   "d30": null,
+   "updated_at": 1797023700,
+   "rate": 0.01043,
+   "history": [
+    [
+     1794225600,
+     65000
+    ],
+    [
+     1797023700,
+     94196
+    ]
+   ]
+  },
+  {
    "id": "4270124e-0306-8164-8116-f05cbfa5ee98",
    "link": "https://www.tiktok.com/@37pytan_fan",
    "name": "37pytan_fan",
@@ -195,24 +217,6 @@
     [
      1797021000,
      66093
-    ]
-   ]
-  },
-  {
-   "id": "4330124e-0306-81fe-9cd7-e78bde3d0679",
-   "link": "https://www.youtube.com/@pryvit.postryzhysya",
-   "name": "привіт пострижися",
-   "client": "Фелікс Редька",
-   "platform": "YouTube",
-   "phone": "—",
-   "total": 65000,
-   "d30": null,
-   "updated_at": 1794225600,
-   "rate": 0.0,
-   "history": [
-    [
-     1794225600,
-     65000
     ]
    ]
   },
@@ -325,5 +329,5 @@
    "views": 28400
   }
  ],
- "generated_at": 1797022953
+ "generated_at": 1797023299
 }
