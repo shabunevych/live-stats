@@ -17,6 +17,26 @@
    ]
   },
   {
+   "name": "pryvit.postryzhysya",
+   "client": "Богдан Богаченко",
+   "platform": "TikTok",
+   "phone": "12purple",
+   "total": 4009145,
+   "d30": 1061000,
+   "updated_at": 1796990400,
+   "rate": 0.0,
+   "history": [
+    [
+     1796990400,
+     2738654
+    ],
+    [
+     1796990400,
+     4009145
+    ]
+   ]
+  },
+  {
    "name": "TikTok (2 акаунти)",
    "client": "Фелікс Редька",
    "platform": "TikTok",
@@ -33,22 +53,6 @@
    ]
   },
   {
-   "name": "pryvit.postryzhysya",
-   "client": "Богдан Богаченко",
-   "platform": "TikTok",
-   "phone": "12purple",
-   "total": 2738654,
-   "d30": 1061000,
-   "updated_at": 1796990400,
-   "rate": 0.0,
-   "history": [
-    [
-     1796990400,
-     2738654
-    ]
-   ]
-  },
-  {
    "name": "YouTube (2 канали)",
    "client": "Фелікс Редька",
    "platform": "YouTube",
@@ -61,6 +65,22 @@
     [
      1794225600,
      1165000
+    ]
+   ]
+  },
+  {
+   "name": "clarence.holt",
+   "client": "Фелікс Редька",
+   "platform": "TikTok",
+   "phone": "12black",
+   "total": 644224,
+   "d30": null,
+   "updated_at": 1796990400,
+   "rate": 0.0,
+   "history": [
+    [
+     1796990400,
+     644224
     ]
    ]
   },
@@ -159,7 +179,23 @@
      12796
     ]
    ]
+  },
+  {
+   "name": "clarence.holt (Грюндік)",
+   "client": "Олег Грюндік",
+   "platform": "TikTok",
+   "phone": "12black",
+   "total": 1251,
+   "d30": 1251,
+   "updated_at": 1796990400,
+   "rate": 0.0,
+   "history": [
+    [
+     1796990400,
+     1251
+    ]
+   ]
   }
  ],
- "generated_at": 1797019539
+ "generated_at": 1797020222
 }
