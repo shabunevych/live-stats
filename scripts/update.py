@@ -82,6 +82,7 @@ def notion_rows(token, db_id):
                 "link": prop_text(p.get("Посилання")),
                 "total": (p.get("Перегляди всього") or {}).get("number"),
                 "d30": (p.get("Перегляди за 30 днів") or {}).get("number"),
+                "extra": (p.get("Додатково") or {}).get("number") or 0,
                 "updated": iso_to_ts(((p.get("Оновлено") or {}).get("date") or {}).get("start")),
             })
         if not res.get("has_more"):
@@ -144,13 +145,15 @@ def main():
             try:
                 v = youtube_views(r["link"], yt_key)
                 if v is not None:
-                    total, updated = v, now_ts()
+                    total, updated = v + int(r["extra"]), now_ts()
             except Exception as e:  # канал тимчасово недоступний — лишаємо старе значення
                 print(f"YouTube {r['name']}: {e}")
         if total is None:
             continue
         prev = old.get(r["id"], {})
         history = list(prev.get("history", []))
+        if history and total < history[-1][1]:
+            history = []  # цифра зменшилась (перерахунок) — темп рахуємо заново
         if not history or history[-1][1] != total:
             history.append([updated or now_ts(), int(total)])
         history = history[-HISTORY_LIMIT:]
