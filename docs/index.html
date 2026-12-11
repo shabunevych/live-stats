@@ -190,7 +190,7 @@
         const r = document.createElement('div');
         r.className = 'sub-acc';
         r.innerHTML = '<div class="row"><div class="left"></div><span class="num" id="n' + a._i + '"></span></div>' +
-          '<div class="bar"><i id="b' + a._i + '"></i></div><span class="when">оновлено ' + ago(a.updated_at) + '</span>';
+          '<div class="bar"><i id="b' + a._i + '"></i></div>';
         const left = r.querySelector('.left');
         left.appendChild(tag(a.platform));
         left.appendChild(linkEl(a.name, a.link, 'name'));
@@ -202,7 +202,7 @@
     document.getElementById('caseCount').textContent = groups.length;
     document.getElementById('accCount').textContent = data.accounts.length;
     const newest = Math.max.apply(null, data.accounts.map((a) => a.updated_at));
-    document.getElementById('meta').textContent = 'дані оновлено ' + ago(newest);
+    document.getElementById('meta').textContent = '';
   }
 
   function tick() {
