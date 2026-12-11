@@ -109,6 +109,24 @@
    ]
   },
   {
+   "id": "4330124e-0306-817e-80f1-ee93785810b4",
+   "link": "https://www.youtube.com/@bodya_bohachenko/shorts",
+   "name": "Бодя Богаченко",
+   "client": "Богдан Богаченко",
+   "platform": "YouTube",
+   "phone": "—",
+   "total": 611441,
+   "d30": 611441,
+   "updated_at": 1797024600,
+   "rate": 0.2359,
+   "history": [
+    [
+     1797024600,
+     611441
+    ]
+   ]
+  },
+  {
    "id": "4270124e-0306-8108-8dca-d5716717a8f4",
    "link": "https://www.youtube.com/@pryvit.postryzhysya",
    "name": "привіт пострижися",
@@ -221,6 +239,24 @@
    ]
   },
   {
+   "id": "4330124e-0306-8184-905c-d153848382d4",
+   "link": "https://www.youtube.com/@OlehGriundik/shorts",
+   "name": "Фантастичний стендап Олега Грюндіка",
+   "client": "Олег Грюндік",
+   "platform": "YouTube",
+   "phone": "—",
+   "total": 32115,
+   "d30": 32115,
+   "updated_at": 1797024600,
+   "rate": 0.01239,
+   "history": [
+    [
+     1797024600,
+     32115
+    ]
+   ]
+  },
+  {
    "id": "4330124e-0306-8185-98b9-e7468623de5d",
    "link": "https://www.tiktok.com/@kazarkin.37pytan",
    "name": "kazarkin.37pytan",
@@ -329,5 +365,5 @@
    "views": 28400
   }
  ],
- "generated_at": 1797023299
+ "generated_at": 1797024212
 }
