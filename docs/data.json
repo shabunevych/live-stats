@@ -1,1 +1,165 @@
-{"accounts": []}
+{
+ "accounts": [
+  {
+   "name": "bohachenkofan67",
+   "client": "Богдан Богаченко",
+   "platform": "TikTok",
+   "phone": "12black",
+   "total": 20041155,
+   "d30": 10531299,
+   "updated_at": 1796990400,
+   "rate": 0.0,
+   "history": [
+    [
+     1796990400,
+     20041155
+    ]
+   ]
+  },
+  {
+   "name": "TikTok (2 акаунти)",
+   "client": "Фелікс Редька",
+   "platform": "TikTok",
+   "phone": "—",
+   "total": 4000000,
+   "d30": null,
+   "updated_at": 1794225600,
+   "rate": 0.0,
+   "history": [
+    [
+     1794225600,
+     4000000
+    ]
+   ]
+  },
+  {
+   "name": "pryvit.postryzhysya",
+   "client": "Богдан Богаченко",
+   "platform": "TikTok",
+   "phone": "12purple",
+   "total": 2738654,
+   "d30": 1061000,
+   "updated_at": 1796990400,
+   "rate": 0.0,
+   "history": [
+    [
+     1796990400,
+     2738654
+    ]
+   ]
+  },
+  {
+   "name": "YouTube (2 канали)",
+   "client": "Фелікс Редька",
+   "platform": "YouTube",
+   "phone": "—",
+   "total": 1165000,
+   "d30": null,
+   "updated_at": 1794225600,
+   "rate": 0.0,
+   "history": [
+    [
+     1794225600,
+     1165000
+    ]
+   ]
+  },
+  {
+   "name": "Привіт, пострижися",
+   "client": "Богдан Богаченко",
+   "platform": "YouTube",
+   "phone": "—",
+   "total": 455734,
+   "d30": null,
+   "updated_at": 1797019539,
+   "rate": 0.0,
+   "history": [
+    [
+     1797019539,
+     455734
+    ]
+   ]
+  },
+  {
+   "name": "37questions37",
+   "client": "Іван Казаркін",
+   "platform": "TikTok",
+   "phone": "12purple",
+   "total": 351012,
+   "d30": 351012,
+   "updated_at": 1796990400,
+   "rate": 0.0,
+   "history": [
+    [
+     1796990400,
+     351012
+    ]
+   ]
+  },
+  {
+   "name": "grundik_standup",
+   "client": "Олег Грюндік",
+   "platform": "TikTok",
+   "phone": "12 Red",
+   "total": 181793,
+   "d30": 181793,
+   "updated_at": 1796990400,
+   "rate": 0.0,
+   "history": [
+    [
+     1796990400,
+     181793
+    ]
+   ]
+  },
+  {
+   "name": "podcast.ukraine1",
+   "client": "Іван Казаркін",
+   "platform": "TikTok",
+   "phone": "12black",
+   "total": 162018,
+   "d30": 162018,
+   "updated_at": 1796990400,
+   "rate": 0.0,
+   "history": [
+    [
+     1796990400,
+     162018
+    ]
+   ]
+  },
+  {
+   "name": "37pytan_fan",
+   "client": "Іван Казаркін",
+   "platform": "TikTok",
+   "phone": "12black",
+   "total": 66093,
+   "d30": 66093,
+   "updated_at": 1796990400,
+   "rate": 0.0,
+   "history": [
+    [
+     1796990400,
+     66093
+    ]
+   ]
+  },
+  {
+   "name": "kazarkin.37pytan",
+   "client": "Іван Казаркін",
+   "platform": "TikTok",
+   "phone": "12blue",
+   "total": 12796,
+   "d30": 12796,
+   "updated_at": 1796990400,
+   "rate": 0.0,
+   "history": [
+    [
+     1796990400,
+     12796
+    ]
+   ]
+  }
+ ],
+ "generated_at": 1797019539
+}
