@@ -31,8 +31,15 @@
   .acc { background:var(--card); border-radius:14px; padding:12px 14px; display:flex; flex-direction:column; gap:8px; }
   .row { display:flex; align-items:center; justify-content:space-between; gap:10px; }
   .left { display:flex; align-items:center; gap:10px; min-width:0; }
-  .tag { font-size:10px; font-weight:700; color:#0F1115; padding:3px 6px; border-radius:5px; background:#E8ECF2; }
-  .tag.yt { background:var(--yt); }
+  .tag { flex:none; font-size:10px; font-weight:700; letter-spacing:.02em; padding:3px 7px; border-radius:6px; color:#fff; background:#000; box-shadow:-1.5px -1px 0 #25F4EE, 1.5px 1px 0 #FE2C55; }
+  .tag.yt { background:#FF0033; box-shadow:none; }
+  a.name { color:var(--text); text-decoration:none; border-bottom:1px dashed rgba(242,244,247,.35); }
+  a.name:active { opacity:.7; }
+  .clips { display:flex; flex-direction:column; gap:6px; margin-top:4px; }
+  .clips-h { font-size:12px; font-weight:600; color:var(--soft); margin-top:4px; }
+  .clip { display:flex; align-items:center; gap:10px; justify-content:space-between; background:var(--deep); border-radius:12px; padding:9px 12px; text-decoration:none; color:var(--text); }
+  .clip .cname { font-size:13px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; min-width:0; flex:1; }
+  .clip .cnum { font-size:13px; font-weight:600; color:var(--soft); font-variant-numeric:tabular-nums; }
   .name { font-size:14px; font-weight:500; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
   .num { font-size:14px; font-weight:600; font-variant-numeric:tabular-nums; }
   .bar { height:6px; background:var(--deep); border-radius:3px; overflow:hidden; }
@@ -72,7 +79,7 @@
   </section>
 
   <a class="cta" href="https://t.me/valerij_shabunevych">Замовити кліпи</a>
-  <p class="note">TikTok оновлюється з аналітики акаунтів, YouTube — автоматично.<br>Між оновленнями лічильник рахує за середнім темпом переглядів.</p>
+  <p class="note">TikTok оновлюється щодня, YouTube — кожні 30 хвилин.<br>Між оновленнями лічильник додає перегляди за реальним середнім темпом кожного акаунта.</p>
 </main>
 
 <script>
@@ -80,7 +87,7 @@
   if (tg) { tg.ready(); tg.expand(); }
 
   const fmt = (n) => Math.round(n).toLocaleString('uk-UA');
-  const MAX_EXTRAPOLATE = 24 * 3600; // не «докручуємо» довше доби після останніх даних
+  const MAX_EXTRAPOLATE = 36 * 3600; // не «докручуємо» довше доби після останніх даних
   let data = null;
 
   function ago(ts) {
@@ -97,6 +104,28 @@
 
   let groups = [];
 
+  function openLink(url) {
+    if (tg && tg.openLink) tg.openLink(url); else window.open(url, '_blank');
+  }
+
+  function linkEl(text, url, cls) {
+    const el = document.createElement(url ? 'a' : 'span');
+    el.className = cls;
+    el.textContent = text;
+    if (url) { el.href = url; el.target = '_blank'; el.rel = 'noopener';
+      el.addEventListener('click', (e) => { if (tg && tg.openLink) { e.preventDefault(); openLink(url); } }); }
+    return el;
+  }
+
+  function tag(platform) {
+    const t = document.createElement('span');
+    t.className = 'tag' + (platform === 'YouTube' ? ' yt' : '');
+    t.textContent = platform === 'YouTube' ? 'YouTube' : 'TikTok';
+    return t;
+  }
+
+  function plural(n) { const m = n % 10, h = n % 100; if (m === 1 && h !== 11) return 'акаунт'; if (m >= 2 && m <= 4 && (h < 12 || h > 14)) return 'акаунти'; return 'акаунтів'; }
+
   function buildList() {
     const list = document.getElementById('list');
     list.innerHTML = '';
@@ -105,24 +134,40 @@
     groups = Object.keys(map).map((c) => ({ name: c, accs: map[c] }));
     groups.forEach((g) => { g.base = g.accs.reduce((s, a) => s + a.total, 0); });
     groups.sort((x, y) => y.base - x.base);
+    const clips = data.clips || [];
     groups.forEach((g, gi) => {
       const el = document.createElement('div');
       el.className = 'case';
       const plats = Array.from(new Set(g.accs.map((a) => a.platform))).join(' + ');
-      el.innerHTML = '<div class="case-head"><span class="case-name"></span><span class="case-total" id="g' + gi + '"></span></div>' +
-        '<div class="case-sub"></div>';
+      el.innerHTML = '<div class="case-head"><span class="case-name"></span><span class="case-total" id="g' + gi + '"></span></div><div class="case-sub"></div>';
       el.querySelector('.case-name').textContent = g.name;
-      el.querySelector('.case-sub').textContent = g.accs.length + ' ' + (g.accs.length === 1 ? 'акаунт' : (g.accs.length < 5 ? 'акаунти' : 'акаунтів')) + ' · ' + plats;
+      el.querySelector('.case-sub').textContent = g.accs.length + ' ' + plural(g.accs.length) + ' · ' + plats;
       g.accs.sort((x, y) => y.total - x.total).forEach((a) => {
         const r = document.createElement('div');
         r.className = 'sub-acc';
-        const yt = a.platform === 'YouTube';
-        r.innerHTML = '<div class="row"><div class="left"><span class="tag ' + (yt ? 'yt' : '') + '">' + (yt ? 'YT' : 'TT') +
-          '</span><span class="name"></span></div><span class="num" id="n' + a._i + '"></span></div>' +
+        r.innerHTML = '<div class="row"><div class="left"></div><span class="num" id="n' + a._i + '"></span></div>' +
           '<div class="bar"><i id="b' + a._i + '"></i></div><span class="when">оновлено ' + ago(a.updated_at) + '</span>';
-        r.querySelector('.name').textContent = a.name;
+        const left = r.querySelector('.left');
+        left.appendChild(tag(a.platform));
+        left.appendChild(linkEl(a.name, a.link, 'name'));
         el.appendChild(r);
       });
+      const cl = clips.filter((c) => c.client === g.name).slice(0, 3);
+      if (cl.length) {
+        const h = document.createElement('div'); h.className = 'clips-h'; h.textContent = 'Топ кліпи'; el.appendChild(h);
+        const box = document.createElement('div'); box.className = 'clips';
+        cl.forEach((c) => {
+          const a = document.createElement(c.link ? 'a' : 'div');
+          a.className = 'clip';
+          if (c.link) { a.href = c.link; a.target = '_blank'; a.rel = 'noopener';
+            a.addEventListener('click', (e) => { if (tg && tg.openLink) { e.preventDefault(); openLink(c.link); } }); }
+          a.appendChild(tag(c.platform));
+          const n = document.createElement('span'); n.className = 'cname'; n.textContent = c.name; a.appendChild(n);
+          const v = document.createElement('span'); v.className = 'cnum'; v.textContent = fmt(c.views); a.appendChild(v);
+          box.appendChild(a);
+        });
+        el.appendChild(box);
+      }
       list.appendChild(el);
     });
     document.getElementById('caseCount').textContent = groups.length;
@@ -157,7 +202,7 @@
   }
 
   load();
-  setInterval(tick, 1000);
+  setInterval(tick, 250);
   setInterval(load, 5 * 60 * 1000);
 </script>
 </body>
