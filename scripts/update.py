@@ -73,6 +73,7 @@ def notion_rows(token, db_id):
                 continue
             rows.append({
                 "name": prop_text(p.get("Акаунт")),
+                "client": prop_text(p.get("Клієнт")),
                 "platform": prop_text(p.get("Платформа")) or "TikTok",
                 "phone": prop_text(p.get("Телефон")),
                 "link": prop_text(p.get("Посилання")),
@@ -145,6 +146,7 @@ def main():
         history = history[-HISTORY_LIMIT:]
         accounts.append({
             "name": r["name"],
+            "client": r["client"],
             "platform": r["platform"],
             "phone": r["phone"],
             "total": int(total),
