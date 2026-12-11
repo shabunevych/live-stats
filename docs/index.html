@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Живі перегляди</title>
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+<style>
+  :root { --bg:#0F1115; --card:#181B22; --deep:#11141A; --text:#F2F4F7; --muted:#9AA3B2; --soft:#C5CBD6; --accent:#5B9CFF; --yt:#FFB86B; }
+  * { box-sizing: border-box; }
+  body { margin:0; background:var(--bg); color:var(--text); font-family:Inter, system-ui, sans-serif; }
+  .wrap { max-width:480px; margin:0 auto; padding:20px 16px 32px; display:flex; flex-direction:column; gap:18px; }
+  .head { display:flex; align-items:center; gap:10px; }
+  .logo { width:36px; height:36px; border-radius:10px; background:var(--accent); display:flex; align-items:center; justify-content:center; }
+  .brand { font-family:'Space Grotesk', Inter, sans-serif; font-weight:700; font-size:17px; }
+  .sub { font-size:12px; color:var(--muted); }
+  .card { background:var(--card); border-radius:20px; padding:20px; }
+  .live { display:flex; align-items:center; gap:8px; font-size:12px; font-weight:600; letter-spacing:.08em; color:var(--soft); }
+  .dot { width:8px; height:8px; border-radius:50%; background:#FF5C5C; animation:pulse 1.6s ease-in-out infinite; }
+  @keyframes pulse { 50% { opacity:.35; } }
+  .total { font-family:'Space Grotesk', Inter, sans-serif; font-weight:700; font-size:42px; line-height:1.15; margin-top:6px; font-variant-numeric:tabular-nums; }
+  .meta { font-size:13px; color:var(--muted); margin-top:4px; }
+  .stats { display:grid; grid-template-columns:repeat(2, minmax(0,1fr)); gap:8px; margin-top:14px; }
+  .stat { background:var(--deep); border-radius:12px; padding:10px 12px; }
+  .stat b { display:block; font-size:18px; }
+  .stat span { font-size:11px; color:var(--muted); }
+  h2 { margin:0; font-family:'Space Grotesk', Inter, sans-serif; font-size:20px; }
+  .list { display:flex; flex-direction:column; gap:10px; }
+  .acc { background:var(--card); border-radius:14px; padding:12px 14px; display:flex; flex-direction:column; gap:8px; }
+  .row { display:flex; align-items:center; justify-content:space-between; gap:10px; }
+  .left { display:flex; align-items:center; gap:10px; min-width:0; }
+  .tag { font-size:10px; font-weight:700; color:#0F1115; padding:3px 6px; border-radius:5px; background:#E8ECF2; }
+  .tag.yt { background:var(--yt); }
+  .name { font-size:14px; font-weight:500; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+  .num { font-size:14px; font-weight:600; font-variant-numeric:tabular-nums; }
+  .bar { height:6px; background:var(--deep); border-radius:3px; overflow:hidden; }
+  .bar i { display:block; height:6px; background:var(--accent); border-radius:3px; }
+  .when { font-size:11px; color:var(--muted); }
+  .cta { display:flex; align-items:center; justify-content:center; height:52px; border-radius:14px; background:var(--accent); color:#0F1115; font-weight:700; font-size:16px; text-decoration:none; }
+  .note { text-align:center; font-size:11px; color:#8A93A3; line-height:1.5; }
+  .err { color:#FFB86B; font-size:13px; }
+</style>
+</head>
+<body>
+<main class="wrap">
+  <header class="head">
+    <div class="logo"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#0F1115" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h12v18l-6-4-6 4z"></path></svg></div>
+    <div><div class="brand">[Назва студії]</div><div class="sub">Кліпи для стендапу й подкастів</div></div>
+  </header>
+
+  <section class="card" aria-live="polite">
+    <div class="live"><span class="dot"></span>LIVE · ПЕРЕГЛЯДИ НА ВСІХ АКАУНТАХ</div>
+    <div class="total" id="total">—</div>
+    <div class="meta" id="meta">Завантаження…</div>
+    <div class="stats">
+      <div class="stat"><b id="accCount">—</b><span>акаунтів</span></div>
+      <div class="stat"><b id="d30">—</b><span>переглядів за 30 днів</span></div>
+    </div>
+  </section>
+
+  <section class="list">
+    <h2>Акаунти</h2>
+    <div class="list" id="list"></div>
+  </section>
+
+  <a class="cta" href="https://t.me/valerij_shabunevych">Замовити кліпи</a>
+  <p class="note">TikTok оновлюється з аналітики акаунтів, YouTube — автоматично.<br>Між оновленнями лічильник рахує за середнім темпом переглядів.</p>
+</main>
+
+<script>
+  const tg = window.Telegram && window.Telegram.WebApp;
+  if (tg) { tg.ready(); tg.expand(); }
+
+  const fmt = (n) => Math.round(n).toLocaleString('uk-UA');
+  const MAX_EXTRAPOLATE = 24 * 3600; // не «докручуємо» довше доби після останніх даних
+  let data = null;
+
+  function ago(ts) {
+    const s = Math.max(0, Date.now() / 1000 - ts);
+    if (s < 3600) return Math.max(1, Math.round(s / 60)) + ' хв тому';
+    if (s < 86400) return Math.round(s / 3600) + ' год тому';
+    return Math.round(s / 86400) + ' дн тому';
+  }
+
+  function liveValue(a) {
+    const dt = Math.min(MAX_EXTRAPOLATE, Math.max(0, Date.now() / 1000 - a.updated_at));
+    return a.total + (a.rate || 0) * dt;
+  }
+
+  function buildList() {
+    const list = document.getElementById('list');
+    list.innerHTML = '';
+    data.accounts.forEach((a, i) => {
+      const el = document.createElement('div');
+      el.className = 'acc';
+      el.innerHTML =
+        '<div class="row"><div class="left"><span class="tag ' + (a.platform === 'YouTube' ? 'yt' : '') + '">' +
+        (a.platform === 'YouTube' ? 'YT' : 'TT') + '</span><span class="name"></span></div>' +
+        '<span class="num" id="n' + i + '"></span></div>' +
+        '<div class="bar"><i id="b' + i + '"></i></div>' +
+        '<span class="when">оновлено ' + ago(a.updated_at) + '</span>';
+      el.querySelector('.name').textContent = a.name;
+      list.appendChild(el);
+    });
+    document.getElementById('accCount').textContent = data.accounts.length;
+    const d30 = data.accounts.reduce((s, a) => s + (a.d30 || 0), 0);
+    document.getElementById('d30').textContent = d30 ? fmt(d30) : '—';
+    const newest = Math.max.apply(null, data.accounts.map((a) => a.updated_at));
+    document.getElementById('meta').textContent = 'дані оновлено ' + ago(newest);
+  }
+
+  function tick() {
+    if (!data) return;
+    const vals = data.accounts.map(liveValue);
+    const max = Math.max.apply(null, vals) || 1;
+    document.getElementById('total').textContent = fmt(vals.reduce((s, v) => s + v, 0));
+    vals.forEach((v, i) => {
+      document.getElementById('n' + i).textContent = fmt(v);
+      document.getElementById('b' + i).style.width = Math.max(6, Math.round(v / max * 100)) + '%';
+    });
+  }
+
+  async function load() {
+    try {
+      const res = await fetch('data.json?t=' + Date.now());
+      data = await res.json();
+      buildList();
+      tick();
+    } catch (e) {
+      document.getElementById('meta').innerHTML = '<span class="err">Не вдалося завантажити дані. Спробуй пізніше.</span>';
+    }
+  }
+
+  load();
+  setInterval(tick, 1000);
+  setInterval(load, 5 * 60 * 1000);
+</script>
+</body>
+</html>
