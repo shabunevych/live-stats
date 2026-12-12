@@ -279,6 +279,24 @@
    ]
   },
   {
+   "id": "4340124e-0306-811e-9469-fc675a4636b5",
+   "link": "https://www.tiktok.com/@bohachenko_naumenko",
+   "name": "Богаченко і Науменко",
+   "client": "Богдан Богаченко",
+   "platform": "TikTok",
+   "phone": "12 Red",
+   "total": 1712,
+   "d30": 1712,
+   "updated_at": 1797072600,
+   "rate": 0.00066,
+   "history": [
+    [
+     1797072600,
+     1712
+    ]
+   ]
+  },
+  {
    "id": "4330124e-0306-8175-a4d4-cebd788def0a",
    "link": "https://www.tiktok.com/@clarence.holt",
    "name": "clarence.holt",
@@ -369,5 +387,5 @@
    "views": 28400
   }
  ],
- "generated_at": 1797071206
+ "generated_at": 1797072387
 }
