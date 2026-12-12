@@ -56,6 +56,16 @@
   .case-sub { font-size:12px; color:var(--muted); margin-top:-6px; }
   .rail { display:flex; gap:10px; overflow-x:auto; scroll-snap-type:x mandatory; padding:2px 0 6px; scrollbar-width:none; -webkit-overflow-scrolling:touch; }
   .rail::-webkit-scrollbar { display:none; }
+  .railbox { position:relative; }
+  .rail { cursor:grab; user-select:none; -webkit-user-select:none; }
+  .rail.drag { cursor:grabbing; scroll-snap-type:none; }
+  .rail .tile, .rail img { -webkit-user-drag:none; }
+  .arr { position:absolute; top:108px; width:34px; height:34px; border-radius:50%; border:none; background:rgba(15,17,21,.82); color:#F2F4F7; font-size:18px; line-height:34px; text-align:center; cursor:pointer; z-index:2; box-shadow:0 2px 8px rgba(0,0,0,.4); padding:0; }
+  .arr.l { left:4px; } .arr.r { right:4px; }
+  .arr[hidden] { display:none; }
+  .dots { display:flex; justify-content:center; gap:5px; margin-top:2px; }
+  .dots i { width:6px; height:6px; border-radius:50%; background:#3A4150; transition:background .2s; }
+  .dots i.on { background:var(--accent); }
   .tile { flex:none; width:138px; scroll-snap-align:start; text-decoration:none; color:var(--text); display:flex; flex-direction:column; gap:6px; cursor:pointer; }
   .thumb { position:relative; width:138px; height:245px; border-radius:14px; overflow:hidden; background:var(--card) center/cover no-repeat; }
   .thumb::after { content:''; position:absolute; inset:0; background:linear-gradient(180deg, rgba(0,0,0,0) 55%, rgba(0,0,0,.75)); }
@@ -85,7 +95,8 @@
 
   <section class="list" id="topWrap" hidden>
     <h2>Найпопулярніші кліпи</h2>
-    <div class="rail" id="rail"></div>
+    <div class="railbox"><div class="rail" id="rail"></div><button class="arr l" id="arrL" aria-label="Назад" hidden>&#8249;</button><button class="arr r" id="arrR" aria-label="Далі" hidden>&#8250;</button></div>
+    <div class="dots" id="dots"></div>
   </section>
 
   <section class="list">
@@ -127,7 +138,7 @@
   }
 
   function buildRail() {
-    const clips = (data.clips || []).slice(0, 12);
+    const clips = (data.clips || []).slice(0, 10);
     const rail = document.getElementById('rail');
     rail.innerHTML = '';
     document.getElementById('topWrap').hidden = !clips.length;
@@ -144,7 +155,39 @@
       t.appendChild(th); t.appendChild(cap); t.appendChild(who);
       rail.appendChild(t);
     });
+    const dots = document.getElementById('dots'); dots.innerHTML = '';
+    clips.forEach(() => dots.appendChild(document.createElement('i')));
+    railUi();
   }
+
+  const railEl = () => document.getElementById('rail');
+  function railUi() {
+    const r = railEl(); const max = r.scrollWidth - r.clientWidth;
+    document.getElementById('arrL').hidden = r.scrollLeft <= 4;
+    document.getElementById('arrR').hidden = r.scrollLeft >= max - 4;
+    const ds = document.querySelectorAll('#dots i'); if (!ds.length) return;
+    const idx = Math.round(r.scrollLeft / 148);
+    ds.forEach((d, i) => d.classList.toggle('on', i === Math.min(idx, ds.length - 1)));
+  }
+  function railBy(dir) { const r = railEl(); r.scrollBy({ left: dir * Math.max(148, Math.floor(r.clientWidth / 148) * 148), behavior: 'smooth' }); }
+  (function setupRail() {
+    const r = railEl();
+    document.getElementById('arrL').addEventListener('click', () => railBy(-1));
+    document.getElementById('arrR').addEventListener('click', () => railBy(1));
+    r.addEventListener('scroll', railUi, { passive: true });
+    window.addEventListener('resize', railUi);
+    r.addEventListener('wheel', (e) => {
+      if (Math.abs(e.deltaY) > Math.abs(e.deltaX)) {
+        const max = r.scrollWidth - r.clientWidth;
+        if ((e.deltaY > 0 && r.scrollLeft < max - 1) || (e.deltaY < 0 && r.scrollLeft > 1)) { e.preventDefault(); r.scrollLeft += e.deltaY; }
+      }
+    }, { passive: false });
+    let down = false, sx = 0, sl = 0, moved = false;
+    r.addEventListener('mousedown', (e) => { down = true; moved = false; sx = e.pageX; sl = r.scrollLeft; e.preventDefault(); });
+    window.addEventListener('mousemove', (e) => { if (!down) return; const dx = e.pageX - sx; if (Math.abs(dx) > 5) { moved = true; r.classList.add('drag'); } r.scrollLeft = sl - dx; });
+    window.addEventListener('mouseup', () => { if (!down) return; down = false; r.classList.remove('drag'); });
+    r.addEventListener('click', (e) => { if (moved) { e.preventDefault(); e.stopPropagation(); moved = false; } }, true);
+  })();
 
   function openLink(url) {
     try { if (tg && tg.openLink && tg.platform && tg.platform !== 'unknown') { tg.openLink(url); return; } } catch (e) {}
