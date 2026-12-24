@@ -199,6 +199,24 @@
    ]
   },
   {
+   "id": "4400124e-0306-8148-bffb-c59b02ab28c1",
+   "link": "https://www.tiktok.com/@bodya_bohachenko",
+   "name": "Богдан Богаченко",
+   "client": "Богдан Богаченко",
+   "platform": "TikTok",
+   "phone": "—",
+   "total": 1666761,
+   "d30": 1666761,
+   "updated_at": 1798136700,
+   "rate": 0.64304,
+   "history": [
+    [
+     1798136700,
+     1666761
+    ]
+   ]
+  },
+  {
    "id": "4330124e-0306-816b-99d7-f85f313c384d",
    "link": "https://www.tiktok.com/@pryvit.postryzhysya",
    "name": "Фелікс подкаст",
@@ -397,10 +415,10 @@
    "client": "Богдан Богаченко",
    "platform": "YouTube",
    "phone": "—",
-   "total": 468967,
+   "total": 469941,
    "d30": null,
-   "updated_at": 1798100564,
-   "rate": 0.09972,
+   "updated_at": 1798136396,
+   "rate": 0.09739,
    "history": [
     [
      1797023299,
@@ -505,6 +523,10 @@
     [
      1798100564,
      468967
+    ],
+    [
+     1798136396,
+     469941
     ]
    ]
   },
@@ -996,6 +1018,27 @@
    "views": 356300
   },
   {
+   "name": "Стендап Богдана Богаченка",
+   "client": "Богдан Богаченко",
+   "platform": "TikTok",
+   "link": "https://www.tiktok.com/@bodya_bohachenko/video/7718130262747450645",
+   "views": 236900
+  },
+  {
+   "name": "Стендап Богдана Богаченка",
+   "client": "Богдан Богаченко",
+   "platform": "TikTok",
+   "link": "https://www.tiktok.com/@bodya_bohachenko/video/7718496022061698324",
+   "views": 195600
+  },
+  {
+   "name": "Стендап Богдана Богаченка",
+   "client": "Богдан Богаченко",
+   "platform": "TikTok",
+   "link": "https://www.tiktok.com/@bodya_bohachenko/video/7713973760902286644",
+   "views": 177100
+  },
+  {
    "name": "Коли комік чесніший за всіх 🎯",
    "client": "Олег Грюндік",
    "platform": "TikTok",
@@ -1017,5 +1060,5 @@
    "views": 41600
   }
  ],
- "generated_at": 1798109386
+ "generated_at": 1798136396
 }
