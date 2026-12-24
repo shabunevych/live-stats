@@ -111,6 +111,22 @@
   const tg = window.Telegram && window.Telegram.WebApp;
   if (tg) { tg.ready(); tg.expand(); }
 
+  const CLIENTS = { bohachenko: 'Богдан Богаченко' };
+  const qp = new URLSearchParams(location.search);
+  const startParam = (tg && tg.initDataUnsafe && tg.initDataUnsafe.start_param) || '';
+  const FILTER = CLIENTS[qp.get('c')] || CLIENTS[startParam] || null;
+  function applyFilterUi() {
+    if (!FILTER) return;
+    document.title = FILTER + ' · shabunevych clips';
+    document.querySelector('.brand').textContent = FILTER;
+    document.querySelector('.head .sub').textContent = 'Нарізки від shabunevych clips';
+    const lv = document.querySelector('.live'); lv.lastChild.textContent = 'LIVE · ПЕРЕГЛЯДИ НАРІЗОК';
+    document.getElementById('caseCount').nextElementSibling.textContent = 'переглядів за 30 днів';
+    document.querySelectorAll('h2').forEach((h) => { if (h.textContent === 'Кейси') h.textContent = 'Акаунти і канали'; });
+    const cta = document.getElementById('cta'); cta.style.display = 'none';
+  }
+  applyFilterUi();
+
   const fmt = (n) => Math.round(n).toLocaleString('uk-UA');
   const MAX_EXTRAPOLATE = 36 * 3600; // не «докручуємо» довше доби після останніх даних
   let data = null;
@@ -242,7 +258,7 @@
       });
       list.appendChild(el);
     });
-    document.getElementById('caseCount').textContent = groups.length;
+    document.getElementById('caseCount').textContent = FILTER ? fmt(data.accounts.reduce((s, a) => s + (a.d30 || 0), 0)) : groups.length;
     document.getElementById('accCount').textContent = data.accounts.length;
     const newest = Math.max.apply(null, data.accounts.map((a) => a.updated_at));
     document.getElementById('meta').textContent = '';
@@ -266,6 +282,7 @@
     try {
       const res = await fetch('data.json?t=' + Date.now());
       data = await res.json();
+      if (FILTER) { data.accounts = data.accounts.filter((a) => a.client === FILTER); data.clips = (data.clips || []).filter((c) => c.client === FILTER); }
       buildList();
       buildRail();
       tick();
